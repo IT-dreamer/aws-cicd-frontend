@@ -231,3 +231,9 @@ resource "aws_codepipeline" "pipeline" {
 
 output "web_url" { value = "http://${aws_instance.web.public_ip}" }
 output "connection_arn" { value = aws_codestarconnections_connection.github.arn }
+
+# Lets you open a shell via Session Manager (no SSH key / port 22 needed)
+resource "aws_iam_role_policy_attachment" "ec2_ssm" {
+  role       = aws_iam_role.ec2.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}

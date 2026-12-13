@@ -1,0 +1,15 @@
+version: 0.0
+os: linux
+files:
+  - source: dist
+    destination: /usr/share/nginx/html
+    overwrite: true
+hooks:
+  BeforeInstall:
+    - location: scripts/install_nginx.sh
+      timeout: 300
+      runas: root
+  ApplicationStart:
+    - location: scripts/start_nginx.sh
+      timeout: 60
+      runas: root
